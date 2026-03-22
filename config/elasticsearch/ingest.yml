@@ -1,0 +1,28 @@
+cluster.name: nettracer-cluster-01
+
+node.name: nettracer-ingest-0
+node.roles: [ data, ingest ]
+node.attr.box_type: hot
+
+path.data: /var/lib/elasticsearch
+path.logs: /var/log/elasticsearch
+
+bootstrap.memory_lock: true
+
+network.host: ["<INGEST_NODE_IP>", "127.0.0.1"]
+http.port: 9200
+
+discovery.seed_hosts:
+  - "<INGEST_NODE_0_IP>"
+  - "<INGEST_NODE_1_IP>"
+  - "<DATA_NODE_0_IP>"
+  - "<DATA_NODE_1_IP>"
+  - "<DATA_NODE_2_IP>"
+  - "<MASTER_NODE_0_IP>"
+  - "<MASTER_NODE_1_IP>"
+
+cluster.initial_master_nodes:
+  - "<MASTER_NODE_0_IP>"
+  - "<MASTER_NODE_1_IP>"
+
+gateway.recover_after_nodes: 3

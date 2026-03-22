@@ -1,0 +1,17 @@
+# Elasticsearch secrets
+*.keystore
+.*.md5sum
+users
+users_roles
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+*.tfvars
+*.tfvars.json
+
+# OS
+.DS_Store
+Thumbs.db
